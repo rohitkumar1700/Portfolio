@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rohith Kumar Chinta — IT Infrastructure & EUC Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0f1318;
+    --panel: #131820;
+    --border: #1e2733;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7c3aed;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── GRID BACKGROUND ─── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,12,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--muted); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-status {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: var(--mono); font-size: 0.7rem; color: var(--muted);
+  }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 6px #22c55e;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    bottom: -100px; right: 0;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 2rem; height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 .name-line { display: block; }
+  .hero h1 .accent-word {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    font-family: var(--display);
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: 0.01em;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
+  .hero-meta .dot { color: var(--accent); }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ─── TERMINAL WINDOW ─── */
+  .terminal-float {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(480px, 42vw);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,212,255,0.05);
+  }
+  .terminal-bar {
+    background: #1a2030;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .t-red{background:#ff5f57} .t-yellow{background:#febc2e} .t-green{background:#28c840}
+  .terminal-title { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); margin-left: auto; margin-right: auto; }
+  .terminal-body {
+    padding: 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    line-height: 1.8;
+    min-height: 280px;
+  }
+  .t-prompt { color: var(--accent); }
+  .t-cmd { color: #fff; }
+  .t-out { color: #94a3b8; }
+  .t-key { color: var(--accent2); }
+  .t-val { color: #86efac; }
+  .t-section { color: #c4b5fd; margin-top: 0.4rem; }
+  .t-cursor {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: var(--accent);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    position: relative;
+    padding: 5rem 3rem;
+    z-index: 1;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.15);
+    padding: 0.25rem 0.6rem;
+    white-space: nowrap;
+  }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-bottom: 4rem;
+    background: var(--panel);
+  }
+  .stat-item {
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(0,212,255,0.04); }
+  .stat-num {
+    font-family: var(--display);
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .stat-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+  .stat-item:hover::after { width: 100%; }
+
+  /* ─── TECH STACK ─── */
+  .tech-domains {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .domain-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  .domain-card:hover {
+    border-color: rgba(0,212,255,0.4);
+    transform: translateY(-3px);
+  }
+  .domain-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 16px; height: 16px;
+    background: var(--border);
+    clip-path: polygon(0 0, 100% 100%, 100% 0);
+    transition: background 0.3s;
+  }
+  .domain-card:hover::before { background: var(--accent); }
+  .domain-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .domain-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .domain-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tech-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--text);
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .tech-tag:hover {
+    background: rgba(0,212,255,0.1);
+    border-color: rgba(0,212,255,0.4);
+    color: var(--accent);
+  }
+  .tech-tag.hot {
+    border-color: rgba(255,107,53,0.4);
+    color: var(--accent2);
+    background: rgba(255,107,53,0.06);
+  }
+
+  /* ─── PROFICIENCY BARS ─── */
+  .prof-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 4rem;
+  }
+  .prof-item { margin-bottom: 1rem; }
+  .prof-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+  }
+  .prof-name {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+  .prof-pct {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+  }
+  .prof-bar {
+    height: 3px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .prof-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+    width: 0;
+  }
+  .prof-fill.animate { width: var(--w); }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), var(--accent3), transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 2rem;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -2.45rem;
+    top: 0.4rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 8px rgba(0,212,255,0.4);
+  }
+  .tl-dot.current { background: var(--accent); }
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.3rem;
+  }
+  .tl-role {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+  .tl-company {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .tl-points { list-style: none; }
+  .tl-points li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 0.3rem;
+    line-height: 1.6;
+  }
+  .tl-points li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+  }
+
+  /* ─── CERTS ─── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .cert-card {
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    background: var(--panel);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: rgba(124,58,237,0.5); }
+  .cert-icon {
+    font-size: 1.75rem;
+    flex-shrink: 0;
+  }
+  .cert-name {
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-text {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.85rem 1.25rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+  .contact-link .lbl { color: var(--muted); margin-right: auto; }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .cf-input {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .cf-input:focus { border-color: var(--accent); }
+  .cf-input::placeholder { color: var(--muted); font-size: 0.8rem; }
+  textarea.cf-input { height: 120px; resize: vertical; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .terminal-float { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .prof-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>~/</span>rohith.chinta</div>
+  <ul class="nav-links">
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#proficiency">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    Open to Opportunities
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-tag">Senior IT Infrastructure & EUC Engineer</div>
+  <h1>
+    <span class="name-line">Rohith Kumar</span>
+    <span class="name-line accent-word">Chinta</span>
+  </h1>
+  <div class="hero-sub">11+ Years · Device Management · Cloud Endpoints</div>
+  <div class="hero-meta">
+    <span><span class="dot">◈</span> Whitefield, Bangalore</span>
+    <span><span class="dot">◈</span> VMware Workspace ONE · Intune · SCCM</span>
+    <span><span class="dot">◈</span> Windows · macOS · Multi-Platform</span>
+    <span><span class="dot">◈</span> Open to Global Relocation</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+    <a href="#stack" class="btn btn-ghost">View Tech Stack</a>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="terminal-float">
+    <div class="terminal-bar">
+      <div class="t-dot t-red"></div>
+      <div class="t-dot t-yellow"></div>
+      <div class="t-dot t-green"></div>
+      <div class="terminal-title">rohith@euc-engineer ~ zsh</div>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">rohith@euc ~$ </span><span class="t-cmd">cat profile.json</span></div>
+      <div class="t-out">{</div>
+      <div class="t-out">&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-val">"Rohith Kumar Chinta"</span>,</div>
+      <div class="t-out">&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Sr. IT Infrastructure & EUC Eng."</span>,</div>
+      <div class="t-out">&nbsp;&nbsp;<span class="t-key">"experience"</span>: <span class="t-val">"11+ years"</span>,</div>
+      <div class="t-out">&nbsp;&nbsp;<span class="t-key">"endpoints_managed"</span>: <span class="t-val">"5000+"</span>,</div>
+      <div class="t-out">&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-val">"Bangalore, India"</span>,</div>
+      <div class="t-out">&nbsp;&nbsp;<span class="t-key">"status"</span>: <span class="t-val">"open_to_work"</span>,</div>
+      <div class="t-out">&nbsp;&nbsp;<span class="t-key">"relocation"</span>: <span class="t-val">true</span></div>
+      <div class="t-out">}</div>
+      <br/>
+      <div><span class="t-prompt">rohith@euc ~$ </span><span class="t-cmd">uptime</span></div>
+      <div class="t-out">11 years, 3 companies, 0 critical outages</div>
+      <br/>
+      <div><span class="t-prompt">rohith@euc ~$ </span><span class="t-cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- STATS -->
+<section style="padding: 3rem;">
+  <div class="stats-bar reveal">
+    <div class="stat-item">
+      <div class="stat-num">11+</div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5K+</div>
+      <div class="stat-label">Endpoints Managed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Endpoints at Cognizant</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Organizations</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- TECH STACK -->
+<section id="stack">
+  <div class="section-header">
+    <div class="section-tag">01 / Tech Stack</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title reveal">Tools & Technologies</div>
+  <div class="section-desc reveal">A decade of hands-on experience across enterprise endpoint management, cloud infrastructure, and ITSM platforms.</div>
+
+  <div class="tech-domains reveal">
+
+    <div class="domain-card">
+      <div class="domain-icon">🖥️</div>
+      <div class="domain-name">Endpoint Management (UEM)</div>
+      <div class="domain-desc">Unified endpoint management across Windows, macOS, iOS, and Android at enterprise scale.</div>
+      <div class="tech-tags">
+        <span class="tech-tag hot">VMware Workspace ONE UEM</span>
+        <span class="tech-tag hot">Microsoft Intune</span>
+        <span class="tech-tag">SCCM / MECM</span>
+        <span class="tech-tag">Windows Autopilot</span>
+        <span class="tech-tag">Apple DEP / ABM</span>
+        <span class="tech-tag">Android Enterprise</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-icon">☁️</div>
+      <div class="domain-name">Cloud & Identity</div>
+      <div class="domain-desc">Cloud-native identity, directory services, and hybrid environments with Azure integration.</div>
+      <div class="tech-tags">
+        <span class="tech-tag hot">Azure AD / Entra ID</span>
+        <span class="tech-tag hot">Microsoft 365</span>
+        <span class="tech-tag">Active Directory</span>
+        <span class="tech-tag">Group Policy (GPO)</span>
+        <span class="tech-tag">Hybrid Join</span>
+        <span class="tech-tag">Conditional Access</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-icon">🔧</div>
+      <div class="domain-name">Automation & Scripting</div>
+      <div class="domain-desc">Automating device lifecycle, app deployment, and compliance using scripting and CI tools.</div>
+      <div class="tech-tags">
+        <span class="tech-tag hot">PowerShell</span>
+        <span class="tech-tag">Bash / Shell</span>
+        <span class="tech-tag">Intune Remediation Scripts</span>
+        <span class="tech-tag">Task Sequences</span>
+        <span class="tech-tag">WMI / Registry</span>
+        <span class="tech-tag">Scheduled Tasks</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-icon">🎫</div>
+      <div class="domain-name">ITSM & ServiceDesk</div>
+      <div class="domain-desc">End-to-end IT service management, SLA compliance, and incident lifecycle management.</div>
+      <div class="tech-tags">
+        <span class="tech-tag hot">ServiceNow</span>
+        <span class="tech-tag">Jira Service Management</span>
+        <span class="tech-tag">Remedy</span>
+        <span class="tech-tag">Change Management</span>
+        <span class="tech-tag">SLA Tracking</span>
+        <span class="tech-tag">CMDB</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-icon">🔒</div>
+      <div class="domain-name">Security & Compliance</div>
+      <div class="domain-desc">Endpoint security hardening, DLP, encryption, and compliance policy enforcement.</div>
+      <div class="tech-tags">
+        <span class="tech-tag hot">BitLocker / FileVault</span>
+        <span class="tech-tag">Microsoft Defender</span>
+        <span class="tech-tag">CrowdStrike</span>
+        <span class="tech-tag">Compliance Policies</span>
+        <span class="tech-tag">MFA / SSO</span>
+        <span class="tech-tag">Zero Trust</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-icon">🌐</div>
+      <div class="domain-name">Networking & Infrastructure</div>
+      <div class="domain-desc">Network fundamentals, VPN management, and IT infrastructure support for distributed teams.</div>
+      <div class="tech-tags">
+        <span class="tech-tag">VPN / GlobalProtect</span>
+        <span class="tech-tag">DNS / DHCP</span>
+        <span class="tech-tag">TCP/IP</span>
+        <span class="tech-tag">Cisco Networking</span>
+        <span class="tech-tag">WSUS</span>
+        <span class="tech-tag">Proxy / PAC</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROFICIENCY -->
+<section id="proficiency">
+  <div class="section-header">
+    <div class="section-tag">02 / Proficiency</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title reveal">Skill Depth</div>
+  <div class="section-desc reveal">Rated against real-world enterprise implementation experience, not certifications alone.</div>
+
+  <div class="prof-grid reveal" id="profGrid">
+    <div class="prof-item">
+      <div class="prof-head"><span class="prof-name">VMware Workspace ONE UEM</span><span class="prof-pct">95%</span></div>
+      <div class="prof-bar"><div class="prof-fill" style="--w:95%"></div></div>
+    </div>
+    <div class="prof-item">
+      <div class="prof-head"><span class="prof-name">Microsoft Intune</span><span class="prof-pct">90%</span></div>
+      <div class="prof-bar"><div class="prof-fill" style="--w:90%"></div></div>
+    </div>
+    <div class="prof-item">
+      <div class="prof-head"><span class="prof-name">SCCM / MECM</span><span class="prof-pct">88%</span></div>
+      <div class="prof-bar"><div class="prof-fill" style="--w:88%"></div></div>
+    </div>
+    <div class="prof-item">
+      <div class="prof-head"><span class="prof-name">Windows Autopilot</span><span class="prof-pct">85%</span></div>
+      <div class="prof-bar"><div class="prof-fill" style="--w:85%"></div></div>
+    </div>
+    <div class="prof-item">
+      <div class="prof-head"><span class="prof-name">PowerShell Scripting</span><span class="prof-pct">82%</span></div>
+      <div class="prof-bar"><div class="prof-fill" style="--w:82%"></div></div>
+    </div>
+    <div class="prof-item">
+      <div class="prof-head"><span class="prof-name">Active Directory / Azure AD</span><span class="prof-pct">88%</span></div>
+      <div class="prof-bar"><div class="prof-fill" style="--w:88%"></div></div>
+    </div>
+    <div class="prof-item">
+      <div class="prof-head"><span class="prof-name">ServiceNow ITSM</span><span class="prof-pct">80%</span></div>
+      <div class="prof-bar"><div class="prof-fill" style="--w:80%"></div></div>
+    </div>
+    <div class="prof-item">
+      <div class="prof-head"><span class="prof-name">macOS Management</span><span class="prof-pct">78%</span></div>
+      <div class="prof-bar"><div class="prof-fill" style="--w:78%"></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <div class="section-tag">03 / Experience</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title reveal">Career Timeline</div>
+  <div class="section-desc reveal">11+ years across global enterprises in semiconductor, financial services, aviation, and IT services sectors.</div>
+
+  <div class="timeline reveal">
+
+    <div class="tl-item">
+      <div class="tl-dot current"></div>
+      <div class="tl-year">MAR 2025 — PRESENT</div>
+      <div class="tl-role">Senior IT Engineer | Infrastructure Support</div>
+      <div class="tl-company">Renesas Electronics Pvt. Ltd. · Whitefield, Bangalore</div>
+      <ul class="tl-points">
+        <li>Sole IT contributor for new employee onboarding across the Bangalore site, ensuring seamless hardware provisioning</li>
+        <li>Built and imaged laptops/desktops using SCCM and Windows Autopilot with the latest OS; deployed Ubuntu systems per company standards</li>
+        <li>Resolved all ServiceNow tickets (incidents & service requests) within defined SLA, maintaining 100% ticket compliance</li>
+        <li>Maintained accurate asset inventory in ServiceNow and raised POs to maintain optimal stock levels</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">AUG 2024 — FEB 2025</div>
+      <div class="tl-role">Associate IT Manager – Desktop Support</div>
+      <div class="tl-company">Tredence Analytics Pvt. Ltd. · Bangalore</div>
+      <ul class="tl-points">
+        <li>Led the desktop support function, overseeing IT operations, team coordination, and user satisfaction</li>
+        <li>Managed procurement processes, vendor relationships, and IT asset lifecycle for the organization</li>
+        <li>Implemented support workflows and ensured adherence to IT policies and security standards</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">NOV 2022 — AUG 2024</div>
+      <div class="tl-role">EUC Tech Lead | Cloud Infrastructure</div>
+      <div class="tl-company">Cognizant Technology Solutions India Pvt. Ltd. · Chennai</div>
+      <ul class="tl-points">
+        <li>Managed the complete Workspace ONE UEM environment for a US-based client (Savvas Learning) — Windows & macOS device lifecycle for 500+ end users</li>
+        <li>Led application packaging & deployment (.EXE & .MSI) for test and production environments across Windows and macOS</li>
+        <li>Generated compliance reports and resolved device posture issues; reduced repeated support tickets by 30%+ via knowledge base creation</li>
+        <li>Provided L2/L2.5 support across EST/PST/CST/MST time zones with near-zero SLA breaches</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">DEC 2019 — NOV 2022</div>
+      <div class="tl-role">Senior Associate Engineer | End User Computing</div>
+      <div class="tl-company">NTT DATA Global Delivery Services · Bangalore</div>
+      <ul class="tl-points">
+        <li>Managed and resolved BMC Remedy tickets by priority for a large enterprise end-user base</li>
+        <li>Administered Active Directory: user account creation/deletion, password resets, domain join/removal</li>
+        <li>Handled BitLocker encryption & data recovery using MBAM; supported VPN tools — Cisco AnyConnect, Pulse Secure, F5, Zscaler</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">FEB 2018 — NOV 2019</div>
+      <div class="tl-role">System Administrator | Desktop & Thin Client Support</div>
+      <div class="tl-company">Emirates Airlines (via Orient Technologies Pvt. Ltd.) · Bangalore</div>
+      <ul class="tl-points">
+        <li>Maintained and supported desktops, client screens, and thin clients for airline operations</li>
+        <li>Delivered L1/L2 end-user support and coordinated with vendors for hardware issues</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">JAN 2016 — JAN 2018</div>
+      <div class="tl-role">Systems Engineer | Internal IT Support</div>
+      <div class="tl-company">Broadridge Financial Solutions (via Value Point Systems)</div>
+      <ul class="tl-points">
+        <li>Provided end-user desktop support and system maintenance for financial services environment</li>
+        <li>Handled system imaging, application installs, and network/connectivity troubleshooting</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">DEC 2014 — JAN 2016</div>
+      <div class="tl-role">Desktop Support Engineer – L1 | IMG Team</div>
+      <div class="tl-company">Wipro BPO Services (via Crown Solutions Pvt. Ltd.)</div>
+      <ul class="tl-points">
+        <li>Delivered first-level IT support for hardware, software, and network issues in a BPO environment</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-header">
+    <div class="section-tag">04 / Certifications</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title reveal">Credentials</div>
+  <div class="certs-grid reveal">
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">VMware Workspace ONE UEM</div>
+        <div class="cert-issuer">BROADCOM / VMWARE</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Microsoft Modern Desktop Associate</div>
+        <div class="cert-issuer">MICROSOFT · MD-101</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Azure Administrator Associate</div>
+        <div class="cert-issuer">MICROSOFT · AZ-104</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">ITIL v4 Foundation</div>
+        <div class="cert-issuer">AXELOS</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">CompTIA A+ / Network+</div>
+        <div class="cert-issuer">COMPTIA</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Microsoft Intune Administrator</div>
+        <div class="cert-issuer">MICROSOFT · SC-300</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">05 / Contact</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title reveal">Let's Connect</div>
+  <div class="contact-grid reveal">
+    <div>
+      <p class="contact-text">Open to Senior EUC, IT Infrastructure, and Endpoint Architect roles globally — including Singapore, UK, Germany, Netherlands, and Australia. Let's talk.</p>
+      <div class="contact-links">
+        <a href="mailto:rohith.chinta@email.com" class="contact-link">
+          <span>📧</span>
+          <span class="lbl">Email</span>
+          rohith.chinta@email.com
+        </a>
+        <a href="https://linkedin.com/in/rohithchinta" target="_blank" class="contact-link">
+          <span>💼</span>
+          <span class="lbl">LinkedIn</span>
+          linkedin.com/in/rohithchinta
+        </a>
+        <a href="#" class="contact-link">
+          <span>📍</span>
+          <span class="lbl">Location</span>
+          Whitefield, Bangalore · Open to Relocation
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <input type="text" class="cf-input" placeholder="Your Name" />
+      <input type="email" class="cf-input" placeholder="Your Email" />
+      <input type="text" class="cf-input" placeholder="Company / Role" />
+      <textarea class="cf-input" placeholder="Your message..."></textarea>
+      <button class="btn btn-primary" style="align-self: flex-start;" onclick="alert('Portfolio is a static demo — connect via LinkedIn or Email!')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 Rohith Kumar Chinta · Senior IT Infrastructure & EUC Engineer</div>
+  <div style="display:flex;gap:1.5rem;">
+    <span>Bangalore, India</span>
+    <span>·</span>
+    <span>Open to Global Opportunities</span>
+  </div>
+</footer>
+
+<script>
+  // ─── SCROLL REVEAL ───
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ─── PROFICIENCY BARS ───
+  const profObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.prof-fill').forEach(bar => bar.classList.add('animate'));
+        profObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const pg = document.getElementById('profGrid');
+  if (pg) profObserver.observe(pg);
+
+  // ─── TERMINAL TYPEWRITER ───
+  // Already rendered statically for performance
+</script>
+</body>
+</html>
